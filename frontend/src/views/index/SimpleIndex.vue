@@ -18,6 +18,7 @@ import AccountSettings from './AccountSettings.vue'
 import { processItem } from '../../utils/email-parser'
 import MailContentRenderer from '../../components/MailContentRenderer.vue'
 import AddressSelect from '../../components/AddressSelect.vue'
+import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
 
 const { jwt, settings, useSimpleIndex, showAddressCredential, openSettings, loading } = useGlobalState()
 const message = useMessage()
@@ -26,11 +27,18 @@ const message = useMessage()
 const currentPage = ref(1)
 const totalCount = ref(0)
 const currentMail = ref(null)
+const mailTranslation = ref(null)
+watch(() => currentMail.value?.id, () => { mailTranslation.value = null; })
 const showAccountSettingsCard = ref(false)
 const currentAutoRefreshInterval = ref(60)
 const timer = ref(null)
 
 const { t } = useScopedI18n('views.index.SimpleIndex')
+
+const openAccountSettings = () => {
+    mailTranslation.value = null
+    showAccountSettingsCard.value = true
+}
 
 // 复制地址
 const copyAddress = async () => {
@@ -50,6 +58,7 @@ const fetchMails = async () => {
         totalCount.value = count > 0 ? count : totalCount.value;
         const rawMail = results && results.length > 0 ? results[0] : null
         currentMail.value = rawMail ? await processItem(rawMail) : null
+        return true
     } catch (error) {
         console.error('Failed to fetch mails:', error)
         message.error('获取邮件失败')
@@ -94,7 +103,7 @@ const refreshMails = async () => {
     currentPage.value = 1
     showAccountSettingsCard.value = false
     currentAutoRefreshInterval.value = 60
-    await fetchMails()
+    if (!(await fetchMails())) return
     message.success(t('refreshSuccess'))
 }
 
@@ -182,7 +191,7 @@ onBeforeUnmount(() => {
                         </template>
                         {{ t('exitSimpleIndex') }}
                     </n-button>
-                    <n-button @click="showAccountSettingsCard = true" tertiary size="small">
+                    <n-button @click="openAccountSettings" tertiary size="small">
                         <template #icon>
                             <n-icon>
                                 <SettingsFilled />
@@ -234,28 +243,22 @@ onBeforeUnmount(() => {
                     <n-empty :description="t('noMails')" />
                 </div>
                 <div v-else>
-                    <h3 v-if="currentMail.subject"
+                    <h3 v-if="mailTranslation?.subject ?? currentMail.subject"
                         :class="{ 'mail-title-unread': openSettings.enableMailReadStatus && currentMail.is_unread === 1 }">
-                        {{ currentMail.subject }}
+                        {{ mailTranslation?.subject ?? currentMail.subject }}
                     </h3>
                     <div style="margin-top: 16px;">
-                        <MailContentRenderer :mail="currentMail" :showEMailTo="false" :showReply="false"
+                        <MailContentRenderer v-model:translation="mailTranslation" :mail="currentMail" :showEMailTo="false" :showReply="false"
                             :enableUserDeleteEmail="openSettings.enableUserDeleteEmail" :showSaveS3="false"
                             :enableMailReadStatus="openSettings.enableMailReadStatus"
+                            :enableMailProcessing="settings.enableMailProcessing"
                             :onUpdateMailReadStatus="toggleCurrentMailUnread"
                             :onDelete="deleteMail" />
                     </div>
                 </div>
             </n-card>
         </div>
-        <n-modal v-model:show="showAddressCredential" preset="dialog" :title="t('addressCredential')">
-            <span>
-                <p>{{ t("addressCredentialTip") }}</p>
-            </span>
-            <n-card embedded>
-                <b>{{ jwt }}</b>
-            </n-card>
-        </n-modal>
+        <AddressCredentialModal v-model:show="showAddressCredential" :address="settings.address" :jwt="jwt" />
     </div>
 </template>
 

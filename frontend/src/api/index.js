@@ -14,7 +14,7 @@ const API_BASE = APP_CONFIG.API_BASE || "";
 const {
     loading, auth, jwt, settings, openSettings,
     userOpenSettings, userSettings, announcement,
-    showAuth, adminAuth, showAdminAuth, userJwt
+    showAuth, adminAuth, showAdminAuth, userJwt, showUserSystem
 } = useGlobalState();
 
 const instance = axios.create({
@@ -61,6 +61,7 @@ const apiFetch = async (path, options = {}) => {
         const initialResponse = await instance.request(path, {
             method: options.method || 'GET',
             data: options.body || null,
+            timeout: options.timeout,
             headers,
         });
         const response = await interceptResponse(path, initialResponse);
@@ -109,11 +110,13 @@ const getOpenSettings = async (message, notification) => {
                 }
             }),
             adminContact: res["adminContact"] || "",
+            disableUserSystem: res["disableUserSystem"] === true,
             enableUserCreateEmail: res["enableUserCreateEmail"] || false,
             disableAnonymousUserCreateEmail: res["disableAnonymousUserCreateEmail"] || false,
             disableCustomAddressName: res["disableCustomAddressName"] || false,
             enableUserDeleteEmail: res["enableUserDeleteEmail"] || false,
             enableMailReadStatus: res["enableMailReadStatus"] === true,
+            enableAddressExpiry: res["enableAddressExpiry"] === true,
             enableAutoReply: res["enableAutoReply"] || false,
             enableIndexAbout: res["enableIndexAbout"] || false,
             copyright: res["copyright"] || openSettings.value.copyright,
@@ -122,6 +125,7 @@ const getOpenSettings = async (message, notification) => {
             isS3Enabled: res["isS3Enabled"] || false,
             showGithubForUser: res["showGithubForUser"] ?? openSettings.value.showGithubForUser,
             enableAddressPassword: res["enableAddressPassword"] || false,
+            addressPasswordLoginOnly: res["addressPasswordLoginOnly"] === true,
             enableAgentEmailInfo: res["enableAgentEmailInfo"] || false,
             enableRedeemCode: res["enableRedeemCode"] || false,
             redeemCodeUrl: res["redeemCodeUrl"] || "",
@@ -158,11 +162,17 @@ const getSettings = async () => {
         if (typeof jwt.value != 'string' || jwt.value.trim() === '' || jwt.value === 'undefined') {
             return "";
         }
+        const requestJwt = jwt.value;
         const res = await apiFetch("/api/settings");;
+        if (res.new_address_token && jwt.value === requestJwt) {
+            jwt.value = res.new_address_token;
+        }
         settings.value = {
             address: res["address"],
             auto_reply: res["auto_reply"],
             send_balance: res["send_balance"],
+            enableMailProcessing: res["enableMailProcessing"],
+            enableMailProcessingReadFromServer: res["enableMailProcessingReadFromServer"],
         };
     } finally {
         settings.value.fetched = true;
@@ -183,7 +193,7 @@ const getUserOpenSettings = async (message) => {
 
 const getUserSettings = async (message) => {
     try {
-        if (!userJwt.value) return;
+        if (!showUserSystem.value || !userJwt.value) return;
         const res = await api.fetch("/user_api/settings")
         Object.assign(userSettings.value, res)
         // auto refresh user jwt

@@ -17,8 +17,6 @@ keep_vars = true
 # enable cron if you want set auto clean up
 # [triggers]
 # crons = [ "0 0 * * *" ]
-# Per-run limit for mail, sent-mail, and creation/activity-based address cleanup. Defaults to 3000, maximum 5000.
-# CLEANUP_BATCH_SIZE = 3000
 
 # send_email = [
 #    { name = "SEND_MAIL" },
@@ -75,6 +73,8 @@ DOMAINS = ["xxx.xxx1" , "xxx.xxx2"] # all domain names
 # ]
 JWT_SECRET = "xxx"
 BLACK_LIST = ""
+# Disable the user system and hide its frontend entries
+# DISABLE_USER_SYSTEM = true
 # Allow users to create email addresses
 ENABLE_USER_CREATE_EMAIL = true
 # Disable anonymous user create email, if set true, users can only create email addresses after logging in
@@ -87,12 +87,17 @@ ENABLE_USER_DELETE_EMAIL = true
 # REDEEM_CODE_URL = "https://example.com/redeem-codes"
 # Track read and unread mail. Run the database migration before enabling.
 # ENABLE_MAIL_READ_STATUS = true
+# Support optional address expiration time on creation and cron cleanup. Run the v0.0.11 database migration before enabling.
+# ENABLE_ADDRESS_EXPIRY = true
 # Allow automatic replies to emails
 ENABLE_AUTO_REPLY = false
 # Allow webhook
 # ENABLE_WEBHOOK = true
 # Enable address password feature, if set true, will generate password for new address and support password login and change
 # ENABLE_ADDRESS_PASSWORD = false
+# Show only password login and issue renewable 30-day mailbox sessions (requires ENABLE_ADDRESS_PASSWORD).
+# Legacy credentials, login links, and API access remain supported.
+# ADDRESS_PASSWORD_LOGIN_ONLY = false
 # Show AI Agent mailbox connection info in the address credential modal
 # ENABLE_AGENT_EMAIL_INFO = true
 # Show SMTP/IMAP client connection info in the address credential modal
@@ -125,7 +130,7 @@ ENABLE_AUTO_REPLY = false
 # TG_ALLOW_USER_LANG = true
 # enable sending email attachments via Telegram push (50MB per file limit)
 # ENABLE_TG_PUSH_ATTACHMENT = true
-# global forward address list, if set, all emails will be forwarded to these addresses
+# Global external-only forwarding via Cloudflare; does not use internal mailbox delivery
 # FORWARD_ADDRESS_LIST = ["xxx@xxx.com"]
 # subdomain forward address list, if set, subdomain emails will be forwarded to these addresses
 # SUBDOMAIN_FORWARD_ADDRESS_LIST = """
@@ -150,6 +155,10 @@ ENABLE_AUTO_REPLY = false
 # REMOVE_ALL_ATTACHMENT = true
 # enable gzip compressed email storage in raw_blob column (run db_migration first)
 # ENABLE_MAIL_GZIP = true
+# store new mail larger than 1,000,000 bytes in raw_mail_chunks, below the D1 2 MB row limit (run db_migration first)
+# ENABLE_RAW_MAIL_CHUNKS = true
+# Per-run limit for built-in mail, sent-mail, and address cleanup tasks. Defaults to 3000, maximum 5000.
+# CLEANUP_BATCH_SIZE = 3000
 # Email extraction, automatically extract verification codes, auth links, etc.
 # ENABLE_AI_EMAIL_EXTRACT = true
 # Extraction mode: "local" (default, built-in rules, verification codes only, mail never sent to AI)
@@ -159,6 +168,16 @@ ENABLE_AUTO_REPLY = false
 # Recommended JSON Mode model: "@cf/meta/llama-3.1-8b-instruct-fast"
 # Note: "@cf/meta/llama-3.1-8b-instruct" was deprecated by Cloudflare on 2026-05-30
 # AI_EXTRACT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast"
+# Site-provided AI summaries and translations (disabled by default).
+# ENABLE_MAIL_PROCESSING = true
+# ENABLE_MAIL_PROCESSING_READ_FROM_SERVER = false # Read and parse the stored email instead of accepting browser-provided content
+# MAIL_PROCESSING_MAX_INPUT_LENGTH = 24000 # Model input character limit for both modes (maximum 120000)
+# MAIL_PROCESSING_PROVIDER = "workers-ai" # workers-ai, openai-chat, openai-responses, claude-messages
+# MAIL_PROCESSING_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast"
+# MAIL_PROCESSING_BASE_URL = "https://api.openai.com/v1" # Optional HTTPS prefix for external APIs
+# MAIL_PROCESSING_SUMMARY_PROMPT = "Highlight deadlines and requested actions."
+# MAIL_PROCESSING_TRANSLATION_PROMPT = "Preserve paragraph breaks and the sender's tone."
+# For external APIs, set MAIL_PROCESSING_API_KEY with wrangler secret put.
 # Calling other woker to process email
 # ENABLE_ANOTHER_WORKER = false
 # ANOTHER_WORKER_LIST = """
