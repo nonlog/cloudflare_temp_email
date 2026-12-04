@@ -1,0 +1,65 @@
+name: Sync upstream and trigger deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: "Force deploy even if already synced"
+        required: false
+        default: "false"
+  schedule:
+    - cron: "15 */6 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cloudflare-temp-email-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-and-trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Sync upstream main
+        id: sync
+        env:
+          UPSTREAM_SYNC_DEPLOY_KEY_B64: ${{ secrets.UPSTREAM_SYNC_DEPLOY_KEY_B64 }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/dreamhunter2333/cloudflare_temp_email.git
+          git fetch upstream main
+
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Fork main is already up to date with upstream/main."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git merge --no-edit -X theirs upstream/main
+            key_file="$RUNNER_TEMP/upstream-sync-deploy-key"
+            trap 'rm -f "$key_file"' EXIT
+            umask 077
+            printf '%s' "$UPSTREAM_SYNC_DEPLOY_KEY_B64" | base64 --decode > "$key_file"
+            chmod 600 "$key_file"
+            git remote set-url origin "git@github.com:${GITHUB_REPOSITORY}.git"
+            export GIT_SSH_COMMAND="ssh -i $key_file -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+            git push origin "HEAD:main"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger Backend & Pages Deploy
+        if: steps.sync.outputs.changed == 'true' || inputs.force_deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run backend_deploy.yaml --ref main
+          gh workflow run frontend_pagefunction_deploy.yaml --ref main
