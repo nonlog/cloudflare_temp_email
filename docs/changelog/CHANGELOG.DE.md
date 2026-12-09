@@ -14,7 +14,12 @@
 
 ### Neue Funktionen
 
+- feat: |Frontend| Fügen Sie eine arabische (`ar`) Oberflächensprache mit einem Layout von rechts nach links, arabisch-tauglichen Schriftarten und einer vollständigen Übersetzung hinzu; Arabisch steht auch als Zielsprache für die Mailübersetzung zur Verfügung.
+
 ### Fehlerbehebungen
+
+- fix: |Frontend| Das Sprachmenü der arabischen Oberfläche bleibt auf Desktop- und Mobilgeräten im sichtbaren Bereich.
+- fix: |Konfiguration| Bei ungültigen oder nicht endlichen Zahlenwerten (etwa einer leeren Zeichenfolge, `12abc` oder `Infinity`) wird der Standardwert verwendet. Numerische Zeichenfolgen wie `1e3` behalten ihren bisherigen Ganzzahlwert.
 
 ### Verbesserungen
 
