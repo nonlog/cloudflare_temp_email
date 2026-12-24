@@ -19,6 +19,8 @@
 
 ### Novos recursos
 
+- feat: |E-mail| Permite restringir o saldo inicial às caixas vinculadas e acompanhar a análise. A exclusão da caixa preserva a solicitação e desativa os envios.
+- feat: |E-mail| Salve e reutilize modelos de e-mail personalizados neste navegador, separados por caixa de correio (#790).
 - feat: |Web Push| Receba notificações de novos e-mails mesmo com a página fechada.
 - feat: |Email| Adiciona análise opcional por IA para bloquear envios abusivos. Os e-mails de verificação do sistema contam para o limite global sem descontar saldo do endereço remetente.
 - feat: |Email| Adiciona uma opção de reserva via Resend ou SMTP e uma lista suspensa de seleção múltipla para os remetentes de verificação de reserva. Envia e-mails de verificação no idioma do usuário.
@@ -32,6 +34,8 @@
 
 ### Correções de erros
 
+- fix: |E-mail| Se os créditos de envio não carregarem, ainda é possível excluir modelos locais e tentar novamente em ambas as interfaces.
+- fix: |E-mail| Consultar os créditos de envio separadamente para permitir o acesso à caixa de entrada antes da migração do status de aprovação.
 - fix: |Web Push| Uma falha ao cancelar as notificações não impede mais a saída da caixa de correio. O miniaplicativo do Telegram oculta as configurações do Web Push e mantém as inscrições do navegador ao desvincular uma caixa de correio.
 - fix: |Frontend| Atualizar o Turnstile se a criação da caixa de correio falhar e aguardar um novo token antes de tentar novamente.
 - fix: |Proxy IMAP| Enviar no STARTTLS a cadeia de certificados completa de `imap_tls_cert` e não apenas o certificado final, para que os clientes não falhem mais com "unable to get local issuer certificate" ao usar um PEM fullchain.

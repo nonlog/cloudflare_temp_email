@@ -1394,7 +1394,28 @@ export const MESSAGE_REGISTRY = {
       "zh": "成功"
     }
   },
+  "components.MailTemplates": {
+    "title": { "en": "Templates", "zh": "邮件模板" },
+    "localOnly": { "en": "Templates save the subject, message and format only in this browser.", "zh": "仅在当前浏览器保存邮件主题、正文和格式。" },
+    "name": { "en": "Template name", "zh": "模板名称" },
+    "save": { "en": "Save template", "zh": "保存模板" },
+    "saved": { "en": "Template saved", "zh": "模板已保存" },
+    "overwrite": { "en": "Replace the saved template with this draft?", "zh": "用当前草稿覆盖同名模板？" },
+    "use": { "en": "Use", "zh": "使用" },
+    "replaceDraft": { "en": "Replace the draft’s subject, message and format?", "zh": "替换当前草稿的主题、正文和格式？" },
+    "delete": { "en": "Delete template", "zh": "删除模板" },
+    "confirmDelete": { "en": "Delete this template?", "zh": "删除这个模板？" },
+    "emptyDraft": { "en": "Enter a subject or message to save a template.", "zh": "填写主题或正文后即可保存为模板。" },
+    "storageError": { "en": "Could not access templates. Check your browser storage.", "zh": "无法读写模板，请检查浏览器存储空间。" },
+  },
   "views.index.SendMail": {
+    "retryBalance": {"en": "Retry loading credits", "zh": "重新获取额度"},
+    "loginForBalance": {"en": "Log in to claim credits", "zh": "登录获取额度"},
+    "bindForBalance": {"en": "Link this mailbox", "zh": "绑定当前邮箱"},
+    "bindTip": {"en": "Link this mailbox to claim send credits.", "zh": "绑定当前邮箱，可领取发件额度。"},
+    "claimTip": {"en": "Log in and link this mailbox to claim send credits.", "zh": "登录并绑定邮箱，可领取发件额度。"},
+    "pending": {"en": "Pending review", "zh": "待审核"},
+    "revokedTip": {"en": "The previous mailbox was deleted. You can request approval again, but default credits are not granted twice.", "zh": "原邮箱已删除，可重新申请人工审核，默认额度不会重复发放。"},
     "balanceUnavailable": {
       "en": "No send balance for this address",
       "zh": "当前地址暂无发信额度"
@@ -2049,6 +2070,22 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.admin.SenderAccess": {
+    "reviewStatus": {
+      "en": "Review status",
+      "zh": "审核状态"
+    },
+    "pending": {
+      "en": "Pending",
+      "zh": "待审核"
+    },
+    "reviewed": {
+      "en": "Reviewed",
+      "zh": "已审核"
+    },
+    "revoked": {
+      "en": "Revoked",
+      "zh": "已失效"
+    },
     "action": {
       "en": "Action",
       "zh": "操作"

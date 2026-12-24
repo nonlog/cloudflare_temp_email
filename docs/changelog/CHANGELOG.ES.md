@@ -19,6 +19,8 @@
 
 ### Novedades
 
+- feat: |Correo| Permite limitar el saldo inicial a buzones vinculados y ver el estado de revisión. Al eliminar el buzón se conserva la solicitud y se desactiva el envío.
+- feat: |Correo| Guarda y reutiliza plantillas de correo personalizadas en este navegador para cada buzón (#790).
 - feat: |Web Push| Recibe avisos de correo nuevo incluso con la página cerrada.
 - feat: |Email| Añade un control opcional con IA para bloquear envíos abusivos. Los correos de verificación del sistema cuentan para el límite global sin descontar saldo de la dirección remitente.
 - feat: |Email| Añade un canal de respaldo opcional con Resend o SMTP y una lista desplegable de selección múltiple para los remitentes de verificación de respaldo. Envía los correos de verificación en el idioma del usuario.
@@ -32,6 +34,8 @@
 
 ### Correcciones de errores
 
+- fix: |Correo| Si falla la carga de los créditos de envío, se pueden eliminar las plantillas locales y volver a intentarlo en ambas interfaces.
+- fix: |Correo| Consultar los créditos de envío por separado para poder abrir la bandeja de entrada antes de migrar el estado de aprobación.
 - fix: |Web Push| Un fallo al cancelar las notificaciones ya no impide cerrar la sesión del buzón. La miniaplicación de Telegram oculta los ajustes de Web Push y mantiene las suscripciones del navegador al desvincular un buzón.
 - fix: |Frontend| Actualizar Turnstile si falla la creación del buzón y esperar un nuevo token antes de volver a intentarlo.
 - fix: |Proxy IMAP| Enviar en STARTTLS la cadena de certificados completa de `imap_tls_cert` y no solo el certificado final, para que los clientes ya no fallen con «unable to get local issuer certificate» al usar un PEM fullchain.

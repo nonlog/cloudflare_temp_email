@@ -19,6 +19,8 @@
 
 ### Fonctionnalités
 
+- feat: |E-mail| Limitez le solde initial aux boîtes associées et suivez les demandes. La suppression de la boîte conserve la demande et désactive les envois.
+- feat: |E-mail| Enregistrez et réutilisez des modèles de courriel personnalisés dans ce navigateur pour chaque boîte mail (#790).
 - feat: |Web Push| Recevez les notifications de nouveaux messages même si la page est fermée.
 - feat: |Email| Ajoute un contrôle facultatif par IA pour bloquer les envois abusifs. Les e-mails de vérification du système comptent dans le quota global sans débiter le solde de l’adresse d’envoi.
 - feat: |Email| Ajouter un canal de secours facultatif via Resend ou SMTP et une liste déroulante à sélection multiple pour les expéditeurs de vérification de secours. Envoyer les e-mails de vérification dans la langue de l’utilisateur.
@@ -32,6 +34,8 @@
 
 ### Corrections des bugs
 
+- fix: |E-mail| Si le chargement des crédits d’envoi échoue, les modèles locaux restent supprimables et les deux interfaces proposent de réessayer.
+- fix: |E-mail| Charger les crédits d’envoi séparément pour que la boîte de réception reste accessible avant la migration du statut de validation.
 - fix: |Web Push| L’échec de la révocation ne bloque plus la déconnexion de la boîte mail. La mini-app Telegram masque les paramètres Web Push et conserve les abonnements du navigateur lors de la dissociation d’une boîte mail.
 - fix: |Interface| Actualiser Turnstile en cas d’échec de la création d’une boîte mail et attendre un nouveau jeton avant de réessayer.
 - fix: |Proxy IMAP| Envoyer toute la chaîne de certificats de `imap_tls_cert` lors du STARTTLS, et plus seulement le certificat feuille, pour que les clients ne rejettent plus le certificat (« unable to get local issuer certificate ») avec un fichier fullchain.

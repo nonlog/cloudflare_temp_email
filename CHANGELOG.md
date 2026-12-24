@@ -19,6 +19,8 @@
 
 ### Features
 
+- feat: |Email| Allow sites to restrict default send credits to linked mailboxes and track request reviews. Deleting a mailbox retains its request and disables sending.
+- feat: |Email| Save and reuse custom email templates in this browser, separately for each mailbox (#790).
 - feat: |Web Push| Enable new mail notifications even when the mailbox page is closed.
 - feat: |Email| Add optional AI screening to block abusive outgoing user mail. System verification emails count toward site-wide send limits without using the sender’s address balance.
 - feat: |Email| Add opt-in Resend or SMTP fallback and a multi-select dropdown for backup verification senders. Send verification emails in the user’s language.
@@ -32,6 +34,8 @@
 
 ### Bug Fixes
 
+- fix: |Email| Keep local templates available for deletion when send credits fail to load and let users retry in both web clients.
+- fix: |Email| Load send credits separately so the inbox works before the sender review migration.
 - fix: |Web Push| Failed push revocation no longer blocks mailbox logout. The Telegram Mini App hides Web Push settings and leaves browser subscriptions intact when unlinking a mailbox.
 - fix: |Frontend| Refresh Turnstile after a failed mailbox creation attempt and wait for a new token before retrying.
 - fix: |IMAP Proxy| Send the full certificate chain from `imap_tls_cert` on STARTTLS instead of only the leaf certificate, so clients no longer fail with "unable to get local issuer certificate" when it is a fullchain PEM.
