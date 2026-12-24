@@ -19,6 +19,7 @@
 
 ### Neue Funktionen
 
+- feat: |Web Push| Benachrichtigungen über neue E-Mails auch bei geschlossener Seite empfangen.
 - feat: |Email| Optionale KI-Prüfung zum Blockieren missbräuchlicher Nutzermails hinzugefügt. Bestätigungsmails des Systems zählen zum globalen Versandlimit, ohne das Guthaben der Absenderadresse zu belasten.
 - feat: |Email| Optionalen Ausweichkanal über Resend oder SMTP und eine Dropdown-Liste mit Mehrfachauswahl für Ersatzabsender von Bestätigungscodes hinzufügen. Bestätigungsmails in der Sprache des Nutzers versenden.
 - feat: |i18n| Vietnamesisch (`vi`) für die Benutzeroberfläche, Worker-Meldungen, Telegram sowie KI-gestützte E-Mail-Zusammenfassungen und -Übersetzungen hinzufügen.
@@ -31,6 +32,7 @@
 
 ### Fehlerbehebungen
 
+- fix: |Web Push| Ein fehlgeschlagener Widerruf blockiert die Abmeldung vom Postfach nicht mehr. Die Telegram Mini App blendet Web-Push-Einstellungen aus und lässt Browser-Abonnements beim Trennen eines Postfachs unverändert.
 - fix: |Frontend| Nach einem fehlgeschlagenen Versuch, ein Postfach zu erstellen, wird Turnstile aktualisiert. Ein erneuter Versuch ist erst mit einem neuen Token möglich.
 - fix: |IMAP Proxy| Bei STARTTLS die vollständige Zertifikatskette aus `imap_tls_cert` statt nur des Leaf-Zertifikats senden, damit Clients bei einer Fullchain-PEM-Datei nicht mehr mit „unable to get local issuer certificate“ scheitern.
 - fix: |Authentifizierung| Die konfigurierte Ratenbegrenzung pro IP gilt jetzt auch für die Passwortanmeldung bei Postfächern und Benutzerkonten. Passwörter werden zeitkonstant verglichen. Dies gilt auch für Admin- und Website-Passwörter.
