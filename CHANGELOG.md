@@ -35,12 +35,16 @@
 
 ### Bug Fixes
 
+- fix: |i18n| List Simplified Chinese first and English second in language menus without changing browser language detection.
+- fix: |Telegram| Acknowledge bot status updates without replying when users block or unblock the bot, preventing failed webhook deliveries and retries.
+- fix: |Mail Forwarding| Keep forwarding to the remaining `FORWARD_ADDRESS_LIST` addresses when one destination fails, for example because it is not verified.
 - fix: |Frontend| Keep the language menu accessible while a site announcement is open.
 - fix: |Frontend| Wrap long AI-extracted link labels and URLs in the mobile mail reader.
-- fix: |Frontend| Reload the current page at most once per minute if a frontend module fails to load after deployment.
+- fix: |Frontend| If a frontend module fails to load after deployment, retry by reloading the current page after 1, 3 and 8 seconds, up to three times per minute.
 - fix: |Frontend| Return HTTP 404 for missing files under `/assets/` on Cloudflare Pages.
 - fix: |Admin| Avoid duplicate requests when changing the redemption code type or searching from a later page.
 - fix: |Email| Log why `/user_api/verify_code` rejects a request with HTTP 400.
+- fix: |Email| Log why `/api/new_address` rejects a request with HTTP 400.
 - fix: |Email| Keep local templates available for deletion when send credits fail to load and let users retry in both web clients.
 - fix: |Email| Load send credits separately so the inbox works before the sender review migration.
 - fix: |Web Push| Failed push revocation no longer blocks mailbox logout. The Telegram Mini App hides Web Push settings and leaves browser subscriptions intact when unlinking a mailbox.
