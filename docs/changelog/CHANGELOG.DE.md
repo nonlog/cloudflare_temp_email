@@ -19,6 +19,7 @@
 
 ### Neue Funktionen
 
+- feat: |E-Mail| Für jeden Resend-Ersatzeintrag lassen sich Absenderdomains festlegen.
 - feat: |E-Mail| Das Startguthaben lässt sich auf verknüpfte Postfächer beschränken. Der Prüfstatus ist sichtbar. Beim Löschen bleibt der Antrag erhalten und der Versand wird deaktiviert.
 - feat: |E-Mail| Eigene E-Mail-Vorlagen pro Postfach in diesem Browser speichern und wiederverwenden (#790).
 - feat: |Web Push| Benachrichtigungen über neue E-Mails auch bei geschlossener Seite empfangen.
@@ -34,6 +35,7 @@
 
 ### Fehlerbehebungen
 
+- fix: |E-Mail| Protokollieren, warum `/user_api/verify_code` eine Anfrage mit HTTP 400 ablehnt.
 - fix: |E-Mail| Bei einem Ladefehler des Sendeguthabens lassen sich lokale Vorlagen weiterhin löschen. Beide Webclients erlauben einen erneuten Versuch.
 - fix: |E-Mail| Das Sendeguthaben wird separat abgerufen, damit der Posteingang schon vor der Migration des Prüfstatus funktioniert.
 - fix: |Web Push| Ein fehlgeschlagener Widerruf blockiert die Abmeldung vom Postfach nicht mehr. Die Telegram Mini App blendet Web-Push-Einstellungen aus und lässt Browser-Abonnements beim Trennen eines Postfachs unverändert.

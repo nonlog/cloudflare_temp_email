@@ -19,6 +19,7 @@
 
 ### Novedades
 
+- feat: |Correo| Permitir que cada canal de respaldo de Resend se limite a determinados dominios del remitente.
 - feat: |Correo| Permite limitar el saldo inicial a buzones vinculados y ver el estado de revisión. Al eliminar el buzón se conserva la solicitud y se desactiva el envío.
 - feat: |Correo| Guarda y reutiliza plantillas de correo personalizadas en este navegador para cada buzón (#790).
 - feat: |Web Push| Recibe avisos de correo nuevo incluso con la página cerrada.
@@ -34,6 +35,7 @@
 
 ### Correcciones de errores
 
+- fix: |Correo| Registrar el motivo por el que `/user_api/verify_code` rechaza una solicitud con HTTP 400.
 - fix: |Correo| Si falla la carga de los créditos de envío, se pueden eliminar las plantillas locales y volver a intentarlo en ambas interfaces.
 - fix: |Correo| Consultar los créditos de envío por separado para poder abrir la bandeja de entrada antes de migrar el estado de aprobación.
 - fix: |Web Push| Un fallo al cancelar las notificaciones ya no impide cerrar la sesión del buzón. La miniaplicación de Telegram oculta los ajustes de Web Push y mantiene las suscripciones del navegador al desvincular un buzón.

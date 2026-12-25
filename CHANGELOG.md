@@ -19,6 +19,7 @@
 
 ### Features
 
+- feat: |Email| Allow each Resend fallback to be limited to specific sender domains.
 - feat: |Email| Allow sites to restrict default send credits to linked mailboxes and track request reviews. Deleting a mailbox retains its request and disables sending.
 - feat: |Email| Save and reuse custom email templates in this browser, separately for each mailbox (#790).
 - feat: |Web Push| Enable new mail notifications even when the mailbox page is closed.
@@ -34,6 +35,7 @@
 
 ### Bug Fixes
 
+- fix: |Email| Log why `/user_api/verify_code` rejects a request with HTTP 400.
 - fix: |Email| Keep local templates available for deletion when send credits fail to load and let users retry in both web clients.
 - fix: |Email| Load send credits separately so the inbox works before the sender review migration.
 - fix: |Web Push| Failed push revocation no longer blocks mailbox logout. The Telegram Mini App hides Web Push settings and leaves browser subscriptions intact when unlinking a mailbox.
