@@ -18,6 +18,8 @@ import { APP_CONFIG } from '../config'
 import { createUserAccessTokenInterceptor } from './user-access-token-interceptor'
 import { ErrorCode } from './error-codes'
 
+export class UnauthorizedError extends Error {}
+
 export interface ApiFetchOptions {
   method?: Method
   body?: unknown
@@ -53,7 +55,7 @@ const getResponseErrorMessage = (data: unknown): string => {
 const API_BASE = APP_CONFIG.API_BASE || ''
 const {
   loading, auth, jwt, settings, openSettings,
-  userOpenSettings, userSettings, announcement,
+  userOpenSettings, userSettings, clearUserSession, announcement,
   showAuth, adminAuth, showAdminAuth, userJwt, showUserSystem,
 } = useGlobalState()
 
@@ -113,7 +115,16 @@ const apiFetch = async <T = unknown>(path: string, options: ApiFetchOptions = {}
       showAuth.value = true
     }
     if (response.status >= 300) {
-      throw new Error(`[${response.status}]: ${getResponseErrorMessage(response.data)}`)
+      const message = `[${response.status}]: ${getResponseErrorMessage(response.data)}`
+      if (response.status === 401 && !response.data?.code) {
+        // Binding can also reject the mailbox JWT. Confirm the account independently.
+        if (path.startsWith('/user_api/') && path !== '/user_api/settings'
+          && userTokenHeader && userTokenHeader === safeHeaderValue(userJwt.value)) {
+          await getUserSettings()
+        }
+        throw new UnauthorizedError(message)
+      }
+      throw new Error(message)
     }
     return response.data as T
   } catch (error: unknown) {
@@ -270,30 +281,47 @@ const getUserOpenSettings = async (message: MessageApiInjection): Promise<void> 
   }
 }
 
-const getUserSettings = async (message?: MessageApiInjection): Promise<void> => {
-  if (!openSettings.value.fetched) return
+const pendingUserSettings = new Map<string, Promise<void>>()
 
+const loadUserSettings = async (requestJwt: string, message?: MessageApiInjection): Promise<void> => {
   try {
-    if (!showUserSystem.value || !userJwt.value) return
-    const res = await api.fetch<Partial<UserSettings>>('/user_api/settings')
+    const res = await api.fetch<Partial<UserSettings>>('/user_api/settings', { userJwt: requestJwt })
+    if (userJwt.value !== requestJwt) return
     Object.assign(userSettings.value, res)
     // auto refresh user jwt
-    if (userSettings.value.new_user_token) {
+    const newToken = res.new_user_token
+    if (newToken) {
       try {
-        await api.fetch('/user_api/settings', {
-          userJwt: userSettings.value.new_user_token,
-        })
-        userJwt.value = userSettings.value.new_user_token
+        await api.fetch('/user_api/settings', { userJwt: newToken })
+        if (userJwt.value !== requestJwt) return
+        userJwt.value = newToken
         console.log('User JWT updated successfully')
       } catch (error) {
         console.error('Failed to update user JWT', error)
       }
     }
   } catch (error) {
+    if (userJwt.value !== requestJwt) return
+    if (error instanceof UnauthorizedError) clearUserSession()
     message?.error((error as Error).message || 'error')
   } finally {
+    pendingUserSettings.delete(requestJwt)
     userSettings.value.fetched = true
   }
+}
+
+const getUserSettings = async (message?: MessageApiInjection): Promise<void> => {
+  if (!openSettings.value.fetched) return
+  const token = userJwt.value
+  if (!showUserSystem.value || !token) {
+    userSettings.value.fetched = true
+    return
+  }
+  const pending = pendingUserSettings.get(token)
+  if (pending) return pending
+  const request = loadUserSettings(token, message)
+  pendingUserSettings.set(token, request)
+  return request
 }
 
 const adminShowAddressCredential = async (id: number | string): Promise<string> => {

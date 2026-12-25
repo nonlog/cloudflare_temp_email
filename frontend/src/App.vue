@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import {
   darkTheme,
 } from 'naive-ui'
@@ -15,6 +15,10 @@ import { naiveRtl } from './i18n/naive-rtl'
 import { getLocaleDirection } from './i18n/locale-registry'
 import { DEFAULT_LOCALE, isSupportedLocale } from './i18n/utils'
 import { APP_CONFIG } from './config'
+
+interface WindowWithAdsbygoogle extends Window {
+  adsbygoogle?: Array<Record<string, unknown>>
+}
 
 const {
   isDark, loading, useSideMargin, telegramApp, isTelegram
@@ -69,8 +73,9 @@ onMounted(async () => {
 
   // check if google ad is enabled
   if (showAd.value) {
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
+    const adWindow = window as WindowWithAdsbygoogle;
+    (adWindow.adsbygoogle = adWindow.adsbygoogle || []).push({});
+    (adWindow.adsbygoogle = adWindow.adsbygoogle || []).push({});
   }
 
 
@@ -98,7 +103,7 @@ onMounted(async () => {
   <n-config-provider :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme="theme" :theme-overrides="themeOverrides" :rtl="rtlConfig">
     <n-global-style />
     <n-spin description="loading..." :show="loading">
-      <n-notification-provider container-style="margin-top: 60px;">
+      <n-notification-provider container-style="margin-top: 60px; z-index: 1999;">
         <n-message-provider container-style="margin-top: 20px;">
           <n-grid x-gap="12" :cols="gridMaxCols">
             <n-gi v-if="showSideMargin" span="1">

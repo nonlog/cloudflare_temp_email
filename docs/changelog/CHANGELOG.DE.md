@@ -35,10 +35,16 @@
 
 ### Fehlerbehebungen
 
+- fix: |Frontend| Die Sprachauswahl bleibt auch bei eingeblendeter Website-Mitteilung bedienbar.
+- fix: |Frontend| Lange, von der KI extrahierte Linktexte und URLs werden in der mobilen Mailansicht umgebrochen.
+- fix: |Frontend| Wenn ein Frontend-Modul nach der Bereitstellung nicht geladen werden kann, wird die aktuelle Seite höchstens einmal pro Minute neu geladen.
+- fix: |Frontend| Cloudflare Pages gibt für fehlende Dateien unter `/assets/` HTTP 404 zurück.
+- fix: |Verwaltung| Ab der zweiten Seite der Einlösecodes lösen Typwechsel und Suchen keine doppelten Anfragen mehr aus.
 - fix: |E-Mail| Protokollieren, warum `/user_api/verify_code` eine Anfrage mit HTTP 400 ablehnt.
 - fix: |E-Mail| Bei einem Ladefehler des Sendeguthabens lassen sich lokale Vorlagen weiterhin löschen. Beide Webclients erlauben einen erneuten Versuch.
 - fix: |E-Mail| Das Sendeguthaben wird separat abgerufen, damit der Posteingang schon vor der Migration des Prüfstatus funktioniert.
 - fix: |Web Push| Ein fehlgeschlagener Widerruf blockiert die Abmeldung vom Postfach nicht mehr. Die Telegram Mini App blendet Web-Push-Einstellungen aus und lässt Browser-Abonnements beim Trennen eines Postfachs unverändert.
+- fix: |Frontend| Beim Öffnen des E-Mail-Versands abgelaufene Kontoanmeldedaten nicht erneut verwenden. Das Postfach bleibt angemeldet.
 - fix: |Frontend| Nach einem fehlgeschlagenen Versuch, ein Postfach zu erstellen, wird Turnstile aktualisiert. Ein erneuter Versuch ist erst mit einem neuen Token möglich.
 - fix: |IMAP Proxy| Bei STARTTLS die vollständige Zertifikatskette aus `imap_tls_cert` statt nur des Leaf-Zertifikats senden, damit Clients bei einer Fullchain-PEM-Datei nicht mehr mit „unable to get local issuer certificate“ scheitern.
 - fix: |Authentifizierung| Die konfigurierte Ratenbegrenzung pro IP gilt jetzt auch für die Passwortanmeldung bei Postfächern und Benutzerkonten. Passwörter werden zeitkonstant verglichen. Dies gilt auch für Admin- und Website-Passwörter.
