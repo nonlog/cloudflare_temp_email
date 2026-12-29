@@ -19,6 +19,8 @@
 
 ### Neue Funktionen
 
+- feat: |Oberfläche| Öffne die Darstellung über die Kopfzeile oder das Mobilmenü. Die Design-Schaltfläche wechselt zwischen Automatisch, Hell und Dunkel.
+- feat: |Oberfläche| Modernisierung des Admin-Konsolen-Layouts mit gruppierter Desktop-Seitenleiste und mobilem Menü sowie Neugestaltung von Statistiken, Postfächern, Erstellen/Stapel-Erstellen, Admin-Mails/Gesendet/Verfassen und Absenderzugriff mit themenfähigen Karten, Dialogen und Suchleisten.
 - feat: |UI| Benutzercenter-Seiten (Adressverwaltung, Benutzer-Posteingang/-Gesendet/-Verfassen, Benutzereinstellungen & Passkey-Dialoge, Adresse verknüpfen und OAuth2-Callback) mit themenbewussten Karten, Dialogen und Suchleisten modernisiert.
 - feat: |UI| Startseiten- und Postfach-Unteransichten (E-Mail senden, Postfacheinstellungen, Web Push, Automatische Antwort, S3-Anhänge, Lokale Adressen und Einfachmodus) mit themenbewussten Karten, Dialogen und Steuerelementen modernisiert.
 - feat: |UI| Kern-Mail-Komponenten (Posteingang, Gesendet, Mail-Zusammenfassung, Mail-Renderer und Adressauswahl) mit Theme-Toolbars, Split-Ansichten, Dialogen und Marken-Auswahlhervorhebung modernisiert.
@@ -41,6 +43,11 @@
 
 ### Fehlerbehebungen
 
+- fix: |Frontend| Das Abzeichen der Admin-Konsole wird auf schmalen Bildschirmen nicht mehr abgeschnitten.
+- fix: |Frontend| Farbschemata übersetzen, den doppelten Tab „Über“ durch die Supportseite ersetzen und `/admin` zur Vermeidung von API-Pfadkonflikten auf `/admin-portal` umleiten.
+- fix: |Frontend| Beim Ändern der Fenstergröße die Seitenzahlen vollständig anzeigen und in Rechts-nach-links-Layouts die Blätterpfeile spiegeln.
+- fix: |Frontend| Scrollen der Seite über den Statistikdiagrammen im Adminbereich erlauben und den Zoom mit Strg + Mausrad beibehalten.
+- fix: |Frontend| Blätterpfeile in einer Zeile fixieren, unter dem Hinweissymbol die volle Breite nutzen und die schwebende Schaltfläche „Nach oben“ entfernen.
 - fix: |Frontend| Auf schmalen Bildschirmen Passkey-Details und Aktionen ohne horizontales Scrollen anzeigen.
 - fix: |Frontend| Lange Dialogtitel auf schmalen Bildschirmen umbrechen statt abschneiden.
 - fix: |Frontend| Auf Mobilgeräten leere Ordner kennzeichnen und den Tab für die Postfacheinstellungen auch bei 320 px Breite vollständig anzeigen. Gelöschte Postfächer aus der lokalen Liste entfernen.

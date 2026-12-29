@@ -19,6 +19,8 @@
 
 ### Features
 
+- feat: |UI| Open Appearance from the header or mobile menu. Click the theme button to cycle through Auto, Light and Dark.
+- feat: |UI| Modernize Admin Console layout with a grouped desktop sidebar and mobile drawer, and refresh Statistics, Mailboxes, Create/Batch Create, Admin Mail/Sent/Compose, and Sender Access pages with theme-aware cards, dialogs, and search toolbars.
 - feat: |UI| Modernize User Center pages (Address Management, User Inbox/Sent/Compose, User Settings & Passkey dialogs, Bind Address, and OAuth2 callback) with theme-aware cards, dialogs, and search toolbars.
 - feat: |UI| Modernize index mailbox pages (Send Mail composer, Mailbox Settings, Web Push, Auto Reply, S3 Attachments, Local Addresses, and Simple Mode) with theme-aware cards, dialogs, switches, and unified controls.
 - feat: |UI| Modernize core mail components (MailBox, SendBox, MailSummary, MailContentRenderer, AddressSelect) with theme-aware toolbars, split panes, dialogs, and brand-accented selection states.
@@ -41,6 +43,11 @@
 
 ### Bug Fixes
 
+- fix: |Frontend| Keep the Admin Console badge fully visible on narrow screens.
+- fix: |Frontend| Localize theme names, replace the duplicate About tab with About & Support, and redirect `/admin` to `/admin-portal` to avoid API routing conflicts.
+- fix: |Frontend| Keep page numbers fully visible when resizing and mirror pagination arrows in right-to-left layouts.
+- fix: |Frontend| Allow page scrolling over admin statistics charts while keeping Ctrl+wheel zoom.
+- fix: |Frontend| Keep pagination arrows fixed on a single row, let announcements use the full card width below the icon, and remove the floating back-to-top button.
 - fix: |Frontend| Keep passkey details and actions visible on narrow screens.
 - fix: |Frontend| Wrap long dialog titles instead of truncating them on narrow screens.
 - fix: |Frontend| Show empty folders and keep Mailbox Settings visible even on 320px screens. Remove deleted mailboxes from the local list.
