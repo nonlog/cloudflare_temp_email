@@ -5,7 +5,7 @@ import { useScopedI18n } from '@/i18n/app'
 import { useHead } from '@unhead/vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  Mail, User, ShieldCheck, Sun, Moon, Monitor, Globe, ChevronDown,
+  Mail, User, ShieldCheck, Sun, Moon, Monitor, Globe,
   Menu, Activity, ExternalLink, Lock, HelpCircle, Palette
 } from '@lucide/vue'
 
@@ -18,6 +18,7 @@ import { getLocaleOptions } from '../i18n/locale-registry'
 import Turnstile from '../components/Turnstile.vue'
 import BrandTitle from '../components/BrandTitle.vue'
 import UiButton from '../components/ui/UiButton.vue'
+import UiSelect from '../components/ui/UiSelect.vue'
 
 const message = useMessage()
 const notification = useNotification()
@@ -76,11 +77,7 @@ const authFunc = async () => {
   }
 }
 
-const languageOptions = getLocaleOptions().map((opt) => ({
-  label: opt.label,
-  value: opt.value,
-  key: opt.value,
-}))
+const languageOptions = getLocaleOptions()
 
 const currentLocaleLabel = computed(() => {
   return languageOptions.find(opt => opt.value === locale.value)?.label || locale.value
@@ -88,11 +85,12 @@ const currentLocaleLabel = computed(() => {
 
 const { t, locale } = useScopedI18n('views.Header')
 const { t: adminT } = useScopedI18n('views.Admin')
+const { t: appearanceT } = useScopedI18n('views.common.Appearance')
 
 const theme = computed(() => {
-  if (themeMode.value === 'light') return { icon: Sun, label: t('light'), next: 'dark' }
-  if (themeMode.value === 'dark') return { icon: Moon, label: t('dark'), next: 'auto' }
-  return { icon: Monitor, label: t('themeAuto'), next: 'light' }
+  if (themeMode.value === 'light') return { icon: Sun, label: appearanceT('themeModeLight'), next: 'dark' }
+  if (themeMode.value === 'dark') return { icon: Moon, label: appearanceT('themeModeDark'), next: 'auto' }
+  return { icon: Monitor, label: appearanceT('themeModeAuto'), next: 'light' }
 })
 
 const openSupportPage = async () => {
@@ -232,7 +230,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <header class="tw:box-border tw:sticky tw:top-0 tw:z-30 tw:h-14 tw:w-full tw:border-b tw:border-border tw:bg-card/90 tw:backdrop-blur-md">
+  <header class="tw:box-border tw:sticky tw:top-0 tw:z-30 tw:h-(--app-header-height) tw:w-full tw:border-b tw:border-border tw:bg-card/90 tw:backdrop-blur-md">
     <div ref="headerBar" class="header-extra tw:box-border tw:mx-auto tw:flex tw:h-full tw:max-w-7xl tw:items-center tw:justify-between tw:gap-3 tw:px-4 tw:sm:px-6">
       <!-- Brand + Primary Navigation -->
       <div class="tw:flex tw:items-center tw:gap-3 tw:lg:gap-5 tw:min-w-0 tw:flex-1">
@@ -284,21 +282,15 @@ onMounted(async () => {
             <span>{{ t('status') }}</span>
           </a>
 
-          <n-dropdown
+          <UiSelect
+            :model-value="locale"
             :options="languageOptions"
-            trigger="click"
-            class="header-locale-dropdown"
-            @select="changeLocale"
-          >
-            <button
-              type="button"
-              class="tw:box-border tw:inline-flex tw:h-8 tw:items-center tw:gap-1.5 tw:whitespace-nowrap tw:rounded-lg tw:border tw:border-transparent tw:px-2.5 tw:text-xs tw:font-medium tw:text-muted-foreground tw:hover:bg-accent tw:hover:text-foreground tw:transition-colors tw:cursor-pointer tw:bg-transparent"
-            >
-              <Globe class="tw:h-3.5 tw:w-3.5" />
-              <span>{{ currentLocaleLabel }}</span>
-              <ChevronDown class="tw:h-3 tw:w-3 tw:opacity-60" />
-            </button>
-          </n-dropdown>
+            :aria-label="currentLocaleLabel"
+            :trigger-icon="Globe"
+            size="sm"
+            class="header-locale-dropdown tw:w-auto"
+            @update:model-value="changeLocale"
+          />
 
           <UiButton
             variant="ghost"
@@ -324,7 +316,7 @@ onMounted(async () => {
           @click="setThemeMode(theme.next)"
         >
           <component :is="theme.icon" class="tw:size-4" />
-          <span v-if="!isMobile" class="tool-label">{{ t('theme') }}</span>
+          <span v-if="!isMobile" class="tool-label">{{ theme.label }}</span>
         </UiButton>
 
         <template v-if="!isMobile">
@@ -431,23 +423,15 @@ onMounted(async () => {
         </div>
 
         <div class="tw:mt-5 tw:pt-4 tw:border-t tw:border-border tw:flex tw:flex-col tw:gap-2.5">
-          <n-dropdown
+          <UiSelect
+            :model-value="locale"
             :options="languageOptions"
-            trigger="click"
+            :aria-label="currentLocaleLabel"
+            :trigger-icon="Globe"
+            flip
             class="header-locale-dropdown"
-            @select="changeLocale"
-          >
-            <button
-              type="button"
-              class="tw:box-border tw:flex tw:items-center tw:justify-between tw:w-full tw:rounded-lg tw:border tw:border-border tw:bg-background tw:px-3 tw:py-2.5 tw:text-sm tw:text-foreground tw:cursor-pointer"
-            >
-              <span class="tw:flex tw:items-center tw:gap-2 tw:min-w-0">
-                <Globe class="tw:h-4 tw:w-4 tw:text-muted-foreground tw:shrink-0" />
-                <span class="tw:truncate">{{ currentLocaleLabel }}</span>
-              </span>
-              <ChevronDown class="tw:h-4 tw:w-4 tw:text-muted-foreground tw:shrink-0" />
-            </button>
-          </n-dropdown>
+            @update:model-value="changeLocale"
+          />
 
           <a
             v-if="showGithubForCurrentUser"
@@ -517,8 +501,15 @@ onMounted(async () => {
   display: none;
 }
 
-/* The dropdown's positioning engine measures from the physical left edge. */
-:global(html[dir="rtl"] .v-binder-follower-content:has(> .header-locale-dropdown)) {
-  left: 0;
+header:has(.header-locale-dropdown [aria-expanded="true"]) {
+  z-index: 2000;
+}
+
+.header-locale-dropdown :deep([role="listbox"]) {
+  max-height: calc(50dvh - 4rem);
+}
+
+header .header-locale-dropdown :deep([role="listbox"]) {
+  max-height: calc(100dvh - 4rem);
 }
 </style>

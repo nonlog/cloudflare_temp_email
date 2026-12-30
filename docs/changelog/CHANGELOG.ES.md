@@ -19,7 +19,8 @@
 
 ### Novedades
 
-- feat: |Interfaz| Abre Apariencia desde la barra superior o el menú móvil. El botón de tema alterna entre los modos automático, claro y oscuro.
+- feat: |UI| Completa la migración y rediseño moderno de todas las vistas del Panel de Administración (Usuarios, Configuración, OAuth2, Roles, Configuración global, Códigos de canje, Worker Config, Telegram, Webhook, Extracción IA, Lista negra IP, Base de datos, Mantenimiento, Creación/Lote, Redactar, Estadísticas y Menú móvil) con componentes propios sin etiquetas Naive UI.
+- feat: |Interfaz| Abre Apariencia desde la barra superior o el menú móvil. El botón de tema alterna entre los modos automático, claro y oscuro. En el escritorio, el botón muestra el modo seleccionado.
 - feat: |Interfaz| Se modernizó el diseño del panel de administración con una barra lateral agrupada en escritorio y un menú móvil, renovando Estadísticas, Buzones, Creación/Creación masiva, Correos/Enviados/Redactar y Control de acceso de remitentes con tarjetas, diálogos y barras de búsqueda adaptadas al tema.
 - feat: |UI| Modernización de las páginas del Centro de usuario (Gestión de direcciones, Bandeja/Enviados/Redactar del usuario, Configuración y diálogos de Passkey, Vincular dirección y retorno OAuth2) con tarjetas, diálogos y barras de búsqueda adaptadas al tema.
 - feat: |UI| Modernización de las páginas del buzón principal (Redactar correo, Configuración del buzón, Web Push, Respuesta automática, Adjuntos S3, Direcciones locales y Modo simple) con tarjetas, diálogos y controles adaptados al tema.
@@ -43,6 +44,10 @@
 
 ### Correcciones de errores
 
+- fix: |Frontend| Adaptar los controles de selección única al ancho disponible y evitar que el filtro de correo salte de línea antes de tiempo y la barra lateral se desplace al cambiar de menú en el panel de administración.
+- fix: |Frontend| Permitir ver completo el botón Aplicar del selector de fechas de las estadísticas de administración en pantallas de poca altura.
+- fix: |Frontend| Evitar que se recorten las primeras opciones de idioma en el menú móvil.
+- fix: |Frontend| Abrir los mensajes recibidos y enviados justo debajo de la barra superior del sitio en dispositivos móviles.
 - fix: |Frontend| Evitar que se recorte la insignia de la consola de administración en pantallas estrechas.
 - fix: |Frontend| Traducir los nombres de los temas, sustituir la pestaña «Acerca de» duplicada por la página de soporte y redirigir `/admin` a `/admin-portal` para evitar conflictos con la API.
 - fix: |Frontend| Evitar que se corten los números de página al cambiar el tamaño de la ventana e invertir las flechas de paginación en diseños de derecha a izquierda.

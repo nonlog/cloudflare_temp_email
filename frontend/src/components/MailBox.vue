@@ -518,7 +518,7 @@ onBeforeUnmount(() => {
             size="sm"
             clearable
             :placeholder="t('keywordQueryTip')"
-            class="tw:ms-auto tw:w-56"
+            class="tw:ms-auto tw:min-w-32 tw:max-w-56 tw:flex-1"
           >
             <template #prefix>
               <Search class="tw:h-3.5 tw:w-3.5" />
@@ -678,7 +678,7 @@ onBeforeUnmount(() => {
         </n-list>
       </div>
       <n-drawer v-model:show="showMobileDrawer" width="100%" placement="bottom" :trap-focus="false" :block-scroll="false"
-        style="height: 80vh;">
+        height="calc(100% - var(--app-header-height))">
         <n-drawer-content :title="mailTranslation?.subject ?? curMail?.subject ?? ''" closable>
           <div v-if="curMail" class="mail-mobile-reader">
             <MailContentRenderer v-model:translation="mailTranslation" :mail="curMail" :showEMailTo="showEMailTo"
