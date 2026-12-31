@@ -6,6 +6,7 @@ import { useRoute } from 'vue-router'
 import { useMediaQuery } from '@vueuse/core'
 import { useGlobalState } from './store'
 import { useIsMobile } from './utils/composables'
+import SiteAnnouncement from './components/SiteAnnouncement.vue'
 import Header from './views/Header.vue'
 import Footer from './views/Footer.vue'
 import { api } from './api'
@@ -44,11 +45,11 @@ const themeOverrides = computed(() => getNaiveThemeOverrides(
 ))
 const isMobile = useIsMobile()
 const route = useRoute()
-const isWideScreen = useMediaQuery('(min-width: 1440px)')
+const hasRoomForAds = useMediaQuery(() => `(min-width: ${route.meta.wideLayout ? 1440 : 1200}px)`)
 const showSideMargin = computed(() => !isMobile.value && useSideMargin.value)
 const showAd = computed(() =>
   showSideMargin.value && Boolean(adClient && adSlot)
-  && (!route.meta.wideLayout || isWideScreen.value),
+  && hasRoomForAds.value,
 )
 
 let adScriptPromise: Promise<boolean> | null = null
@@ -156,49 +157,45 @@ onMounted(async () => {
   >
     <n-global-style />
     <n-spin description="loading..." :show="loading">
-      <n-notification-provider
-        :placement="isMobile ? 'bottom' : 'top-right'"
-        :container-style="isMobile ? 'margin-bottom: env(safe-area-inset-bottom); z-index: 1999;' : 'margin-top: 60px; z-index: 1999;'"
-      >
-        <n-message-provider container-style="margin-top: 20px;">
-          <div class="tw:min-h-screen tw:flex tw:flex-col tw:bg-background tw:text-foreground">
-            <Header />
+      <n-message-provider container-style="margin-top: 20px;">
+        <div class="tw:min-h-screen tw:flex tw:flex-col tw:bg-background tw:text-foreground">
+          <Header />
+          <SiteAnnouncement />
 
-            <div class="tw:flex-1 tw:flex tw:min-w-0">
-              <aside v-if="showAd" class="tw:w-44 tw:shrink-0 tw:px-2 tw:pt-4">
-                <ins
-                  class="adsbygoogle"
-                  style="display:block"
-                  :data-ad-client="adClient"
-                  :data-ad-slot="adSlot"
-                  data-ad-format="auto"
-                  data-full-width-responsive="true"
-                />
-              </aside>
+          <div class="tw:flex-1 tw:flex tw:min-w-0">
+            <aside v-if="showAd" class="tw:w-44 tw:shrink-0 tw:px-2 tw:pt-4">
+              <ins
+                class="adsbygoogle"
+                style="display:block"
+                :data-ad-client="adClient"
+                :data-ad-slot="adSlot"
+                data-ad-format="auto"
+                data-full-width-responsive="true"
+              />
+            </aside>
 
-              <main
-                class="app-main tw:box-border tw:flex-1 tw:min-w-0 tw:flex tw:flex-col tw:pt-3"
-                :class="showSideMargin ? 'tw:mx-auto tw:w-full tw:max-w-7xl tw:px-4 tw:sm:px-6' : 'tw:w-full tw:px-2 tw:sm:px-4'"
-              >
-                <router-view />
-              </main>
+            <main
+              class="app-main tw:box-border tw:flex-1 tw:min-w-0 tw:flex tw:flex-col tw:pt-3"
+              :class="showSideMargin ? 'tw:mx-auto tw:w-full tw:max-w-7xl tw:px-4 tw:sm:px-6' : 'tw:w-full tw:px-2 tw:sm:px-4'"
+            >
+              <router-view />
+            </main>
 
-              <aside v-if="showAd" class="tw:w-44 tw:shrink-0 tw:px-2 tw:pt-4">
-                <ins
-                  class="adsbygoogle"
-                  style="display:block"
-                  :data-ad-client="adClient"
-                  :data-ad-slot="adSlot"
-                  data-ad-format="auto"
-                  data-full-width-responsive="true"
-                />
-              </aside>
-            </div>
-
-            <Footer />
+            <aside v-if="showAd" class="tw:w-44 tw:shrink-0 tw:px-2 tw:pt-4">
+              <ins
+                class="adsbygoogle"
+                style="display:block"
+                :data-ad-client="adClient"
+                :data-ad-slot="adSlot"
+                data-ad-format="auto"
+                data-full-width-responsive="true"
+              />
+            </aside>
           </div>
-        </n-message-provider>
-      </n-notification-provider>
+
+          <Footer />
+        </div>
+      </n-message-provider>
     </n-spin>
   </n-config-provider>
 </template>
