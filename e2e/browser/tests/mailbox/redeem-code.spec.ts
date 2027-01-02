@@ -177,12 +177,15 @@ test('the special-address page shows and retrieves the same full credentials', a
     await expect(page.getByRole('heading', { name: 'Custom mailbox' })).toBeVisible();
     await expect(page.getByText('Unused', { exact: true })).toBeVisible();
     await page.getByTestId('redeem-address-name').locator('input').fill(name);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('combobox', { name: 'Email address', exact: true }).click();
+    await page.getByRole('option', { name: 'manual.example.com' }).click();
     await page.getByRole('button', { name: 'Redeem mailbox' }).click();
 
     const addressValue = page.getByTestId('address-credential-address');
     const passwordValue = page.getByTestId('address-credential-password');
     const jwtValue = page.getByTestId('address-credential-jwt');
-    await expect(addressValue).toHaveText(`ui${name}@test.example.com`);
+    await expect(addressValue).toHaveText(`ui${name}@manual.example.com`);
     const firstAddress = await addressValue.innerText();
     const firstPassword = await passwordValue.innerText();
     const firstJwt = await jwtValue.innerText();
@@ -259,6 +262,26 @@ test('Admin can batch-create, search, export, and display a redemption result', 
     if (code) await deleteCode(request, 'role', code);
     await deleteUser(request, user.id);
   }
+});
+
+test('Admin redemption filters and actions fit the toolbar at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.addInitScript(() => {
+    localStorage.setItem('adminAuth', 'e2e-admin-pass');
+    sessionStorage.setItem('adminTab', 'redeemCodes');
+  });
+  await page.route('**/admin/redeem_codes?*', route => route.fulfill({ json: { count: 0, results: [] } }));
+  await page.goto(`${FRONTEND_URL}/en/admin`);
+
+  const filter = page.getByTestId('redeem-admin-filter-type').getByRole('combobox');
+  await expect(filter).toHaveText('Role benefits');
+  const toolbar = await page.getByTestId('redeem-admin-toolbar').boundingBox();
+  const box = await filter.boundingBox();
+  expect(box!.x + box!.width).toBeLessThanOrEqual(toolbar!.x + toolbar!.width);
+  await page.getByTestId('redeem-admin-export').click({ trial: true });
+  await filter.click();
+  await page.getByRole('option', { name: 'Sending credits' }).click();
+  await expect(filter).toHaveText('Sending credits');
 });
 
 test('Admin requests one redemption code page per type change, page change or search', async ({ page }) => {

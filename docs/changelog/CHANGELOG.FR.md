@@ -19,7 +19,7 @@
 
 ### Fonctionnalités
 
-- feat: |Interface| Harmoniser la connexion, la boîte mail, l’espace utilisateur et l’administration : lecture en volets, en-tête fixe, barre latérale groupée et menu mobile plein écran.
+- feat: |Interface| Harmoniser la connexion, la boîte mail, l’espace utilisateur et l’administration : composants partagés, lecture en volets, en-tête fixe, barre latérale groupée et menu mobile plein écran.
 - feat: |Interface| Accéder aux cinq palettes depuis Apparence dans l’en-tête ou le menu mobile. Le bouton alterne entre automatique, clair et sombre. Les pages À propos et Assistance sont regroupées.
 - feat: |Interface| Ajouter le client facultatif Miuix à trois volets (`miuix_frontend`) et son guide de déploiement.
 - feat: |Administration| Définir la longueur du nom aléatoire et un préfixe personnalisé lors de la création individuelle ou par lot de boîtes aux lettres.
@@ -40,8 +40,9 @@
 - fix: |Interface| Retirer les espaces autour des identifiants de la boîte. Préserver sa session quand celle du compte expire et retirer les boîtes supprimées de la liste locale.
 - fix: |Interface| Réessayer le chargement des modules 1, 3 et 8 secondes après le premier échec, au plus trois fois par minute, en conservant la destination. Réessayer le chargement de la feuille CSS principale jusqu’à trois fois sans recharger la page. Cloudflare Pages renvoie le code HTTP 404 pour les fichiers introuvables sous `/assets/`.
 - fix: |Administration| Rediriger `/admin` vers `/admin-portal` pour éviter les conflits avec l’API. Garder les commandes latérales visibles au défilement et au changement de page, et adapter filtres et sélecteurs à la largeur.
-- fix: |Administration| Synchroniser les droits d’envoi et le total avec la recherche validée, griser les droits révoqués et ouvrir les actions au premier appui. Éviter les requêtes en double pour les codes à échanger.
+- fix: |Administration| Synchroniser les droits d’envoi et le total avec la recherche validée, griser les droits révoqués et ouvrir les actions au premier appui. Éviter les requêtes en double pour les codes à échanger. Afficher le libellé du total dans la langue de l’interface pour les listes d’administration. Éviter le débordement et le chevauchement des filtres et boutons des codes à échanger sur les écrans étroits.
 - fix: |Administration| Permettre le défilement sur les graphiques statistiques tout en conservant le zoom avec Ctrl + molette. Le bouton Appliquer du sélecteur de dates reste accessible sur les écrans de faible hauteur.
+- fix: |Administration| Garder le compteur de configuration du Worker visible sur les écrans étroits et afficher les cartes de nettoyage de base sur une seule colonne.
 - fix: |E-mail| Ignorer les entrées vides et les espaces autour des virgules dans `BLACK_LIST` pour qu’une virgule finale ne bloque plus tous les messages. Poursuivre le transfert vers les autres adresses de `FORWARD_ADDRESS_LIST` en cas d’échec.
 - fix: |E-mail| Charger les crédits d’envoi séparément pour que la boîte de réception reste accessible avant la migration du statut de validation. Si le chargement des crédits d’envoi échoue, les modèles locaux restent supprimables et les deux interfaces proposent de réessayer.
 - fix: |Boîte aux lettres| Les boîtes autorisées peuvent utiliser leur propre modèle à la place du modèle par défaut du site. Le proxy pour les modèles personnalisés ne nécessite que `ENABLE_CUSTOM_MAIL_PROCESSING`, sans modifier le routage du Worker.

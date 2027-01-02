@@ -19,7 +19,7 @@
 
 ### Novedades
 
-- feat: |Interfaz| Unificar el acceso, el buzón, el centro de usuario y la administración con lectura en paneles, cabecera fija, barra lateral agrupada y menú móvil a pantalla completa.
+- feat: |Interfaz| Unificar el acceso, el buzón, el centro de usuario y la administración con controles compartidos, lectura en paneles, cabecera fija, barra lateral agrupada y menú móvil a pantalla completa.
 - feat: |Interfaz| Abrir Apariencia desde la cabecera o el menú móvil para elegir entre cinco paletas. El botón alterna entre automático, claro y oscuro. Se unifican Acerca de y Soporte.
 - feat: |Frontend| Añadir el cliente opcional Miuix de tres paneles (`miuix_frontend`) y su guía de despliegue.
 - feat: |Administración| Configura el número de letras aleatorias y un prefijo personalizado al crear uno o varios buzones.
@@ -40,8 +40,9 @@
 - fix: |Frontend| Quitar espacios al inicio y al final de las credenciales del buzón. Mantener la sesión del buzón si caduca la de usuario y quitar los buzones eliminados de la lista local.
 - fix: |Frontend| Reintentar la carga de módulos a los 1, 3 y 8 segundos del primer fallo, hasta tres veces por minuto, conservando el destino. Reintentar la carga del CSS principal hasta tres veces sin recargar la página. Cloudflare Pages devuelve HTTP 404 para los archivos que no existen en `/assets/`.
 - fix: |Administración| Redirigir `/admin` a `/admin-portal` para evitar conflictos con la API. Mantener los controles laterales visibles al desplazarse o cambiar de página y adaptar filtros y selectores al ancho disponible.
-- fix: |Administración| Sincronizar los permisos de envío y el total con la búsqueda enviada, mostrar las revocaciones en gris y abrir las acciones al primer toque. Evitar consultas duplicadas de códigos de canje.
+- fix: |Administración| Sincronizar los permisos de envío y el total con la búsqueda enviada, mostrar las revocaciones en gris y abrir las acciones al primer toque. Evitar consultas duplicadas de códigos de canje. Mostrar la etiqueta del total en las listas de administración en el idioma de la interfaz. Evitar que los filtros y botones de los códigos de canje se superpongan o desborden en pantallas estrechas.
 - fix: |Administración| Permitir el desplazamiento sobre los gráficos de estadísticas y mantener el zoom con Ctrl + rueda. El botón Aplicar del selector de fechas queda accesible en pantallas bajas.
+- fix: |Administración| Mantener visible el contador de configuración del Worker en pantallas estrechas y mostrar las tarjetas de limpieza básica en una sola columna.
 - fix: |Correo| Ignorar entradas vacías y espacios junto a las comas en `BLACK_LIST` para que una coma final no bloquee todo el correo. Un fallo no impide el reenvío al resto de `FORWARD_ADDRESS_LIST`.
 - fix: |Correo| Consultar los créditos de envío por separado para poder abrir la bandeja de entrada antes de migrar el estado de aprobación. Si falla la carga de los créditos de envío, se pueden eliminar las plantillas locales y volver a intentarlo en ambas interfaces.
 - fix: |Buzón| Los buzones de la lista de permitidos pueden usar un modelo personalizado en lugar del modelo predeterminado del sitio. Basta con activar `ENABLE_CUSTOM_MAIL_PROCESSING` para usar el proxy con modelos personalizados, sin cambiar las rutas del Worker.

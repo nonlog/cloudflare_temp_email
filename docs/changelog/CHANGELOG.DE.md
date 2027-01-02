@@ -19,7 +19,7 @@
 
 ### Neue Funktionen
 
-- feat: |Oberfläche| Anmeldung, Postfach, Benutzerbereich und Verwaltung erhalten ein einheitliches Layout mit geteilter Leseansicht, fester Kopfzeile, gruppierter Seitenleiste und mobilem Vollbildmenü.
+- feat: |Oberfläche| Anmeldung, Postfach, Benutzerbereich und Verwaltung erhalten ein einheitliches Layout mit gemeinsamen Bedienelementen, geteilter Leseansicht, fester Kopfzeile, gruppierter Seitenleiste und mobilem Vollbildmenü.
 - feat: |Oberfläche| Unter „Darstellung“ in Kopfzeile oder Mobilmenü stehen fünf Farbpaletten zur Wahl. Die Modustaste wechselt zwischen Automatisch, Hell und Dunkel. „Über“ und „Support“ sind zusammengeführt.
 - feat: |Frontend| Optionale dreispaltige Miuix-Oberfläche (`miuix_frontend`) samt Bereitstellungsanleitung hinzugefügt.
 - feat: |Verwaltung| Lege beim Erstellen einzelner oder mehrerer Postfächer die Anzahl zufälliger Buchstaben und ein benutzerdefiniertes Präfix fest.
@@ -40,8 +40,9 @@
 - fix: |Frontend| Leerraum um Postfach-Zugangsdaten entfernen. Abgelaufene Kontodaten beenden die Postfachsitzung nicht. Gelöschte Postfächer aus der lokalen Liste entfernen.
 - fix: |Frontend| Fehlgeschlagene Modulladevorgänge nach 1, 3 und 8 Sekunden unter Beibehaltung der Zieladresse wiederholen, höchstens dreimal pro Minute. Das Hauptstylesheet bis zu dreimal ohne Neuladen der Seite erneut laden. Cloudflare Pages gibt für fehlende Dateien unter `/assets/` HTTP 404 zurück.
 - fix: |Verwaltung| `/admin` leitet zur Vermeidung von API-Konflikten auf `/admin-portal` um. Die Seitenleistensteuerung bleibt beim Scrollen und Wechseln sichtbar, Filter und Auswahlelemente passen sich der Breite an.
-- fix: |Verwaltung| Versandberechtigungen und Trefferzahl folgen der letzten Suche. Widerrufe erscheinen grau, mobile Aktionen öffnen beim ersten Tippen. Doppelte Anfragen für Einlösecodes entfallen.
+- fix: |Verwaltung| Versandberechtigungen und Trefferzahl folgen der letzten Suche. Widerrufe erscheinen grau, mobile Aktionen öffnen beim ersten Tippen. Doppelte Anfragen für Einlösecodes entfallen. Die Gesamtzahl in Verwaltungslisten wird in der Sprache der Benutzeroberfläche beschriftet. Auf schmalen Bildschirmen bleiben Filter und Aktionen für Einlösecodes innerhalb der Symbolleiste.
 - fix: |Verwaltung| Über Statistikdiagrammen die Seite scrollen und mit Strg + Mausrad zoomen. In der Datumsauswahl bleibt „Übernehmen“ auch bei geringer Bildschirmhöhe erreichbar.
+- fix: |Verwaltung| Auf schmalen Bildschirmen bleibt die Anzahl der Worker-Einstellungen sichtbar. Die Karten für die grundlegende Bereinigung stehen in einer Spalte.
 - fix: |E-Mail| `BLACK_LIST` ignoriert leere Einträge und Leerzeichen an Kommas. Ein abschließendes Komma blockiert nicht mehr alle Mails. Bei Fehlern wird an die übrigen Adressen in `FORWARD_ADDRESS_LIST` weitergeleitet.
 - fix: |E-Mail| Das Sendeguthaben wird separat abgerufen, damit der Posteingang schon vor der Migration des Prüfstatus funktioniert. Bei einem Ladefehler des Sendeguthabens lassen sich lokale Vorlagen weiterhin löschen. Beide Webclients erlauben einen erneuten Versuch.
 - fix: |Postfach| Postfächer auf der Freigabeliste können statt des Standardmodells der Instanz ein eigenes Modell verwenden. Für den Proxy für eigene Modelle reicht `ENABLE_CUSTOM_MAIL_PROCESSING` aus. Das Routing des Workers bleibt unverändert.

@@ -19,7 +19,7 @@
 
 ### Features
 
-- feat: |UI| Unify sign-in, mailbox, User Center and admin views with split-pane reading, a sticky header, a grouped desktop sidebar and a full-screen mobile menu.
+- feat: |UI| Unify sign-in, mailbox, User Center and admin views with shared controls, split-pane reading, a sticky header, a grouped desktop sidebar and a full-screen mobile menu.
 - feat: |UI| Choose from five color presets in Appearance and cycle through Auto, Light and Dark from the header or mobile menu. Combine About and Support on one page.
 - feat: |Frontend| Add the optional three-pane Miuix frontend (`miuix_frontend`) and its deployment guide.
 - feat: |Admin| Set the random letter count and a custom prefix when creating one or multiple mailboxes.
@@ -40,8 +40,9 @@
 - fix: |Frontend| Trim mailbox credentials on sign-in. Keep mailbox sessions active when account credentials expire and remove deleted mailboxes from the local list.
 - fix: |Frontend| Retry failed module loads after 1, 3 and 8 seconds, at most three times per minute, preserving the destination. Retry the main stylesheet up to three times without reloading the page. Return HTTP 404 for missing files under `/assets/` on Cloudflare Pages.
 - fix: |Admin| Redirect `/admin` to `/admin-portal` to avoid API conflicts. Keep sidebar controls visible when scrolling or switching pages and adapt filters and single-choice controls to available space.
-- fix: |Admin| Keep sender access results and totals in sync with the submitted search, show revoked status in gray and open mobile actions on the first tap. Avoid duplicate redemption code queries.
+- fix: |Admin| Keep sender access results and totals in sync with the submitted search, show revoked status in gray and open mobile actions on the first tap. Avoid duplicate redemption code queries. Localize pagination totals in admin lists. Keep redemption code filters and actions inside the toolbar on narrow screens.
 - fix: |Admin| Allow scrolling over statistics charts while keeping Ctrl+wheel zoom. Keep Apply reachable in the date picker on short screens.
+- fix: |Admin| Keep the Worker config count visible on narrow screens and stack basic cleanup cards in one column.
 - fix: |Email| Ignore empty entries and spaces around commas in `BLACK_LIST` so trailing commas no longer block all mail. Continue forwarding to other `FORWARD_ADDRESS_LIST` addresses after a failure.
 - fix: |Email| Load send credits separately so the inbox works before the sender review migration. Keep local templates available for deletion when send credits fail to load and let users retry in both web clients.
 - fix: |Mailbox| Let allowlisted mailboxes override the default site model with a custom model. Allow custom model proxying with `ENABLE_CUSTOM_MAIL_PROCESSING` alone, without changing the Worker’s routing settings.

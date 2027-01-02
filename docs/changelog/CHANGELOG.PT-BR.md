@@ -19,7 +19,7 @@
 
 ### Novos recursos
 
-- feat: |Interface| Unificar o acesso, a caixa de e-mail, a central do usuário e a administração com leitura em painéis, cabeçalho fixo, barra lateral agrupada e menu móvel em tela cheia.
+- feat: |Interface| Unificar o acesso, a caixa de e-mail, a central do usuário e a administração com controles compartilhados, leitura em painéis, cabeçalho fixo, barra lateral agrupada e menu móvel em tela cheia.
 - feat: |Interface| Abrir Aparência pelo cabeçalho ou menu móvel para escolher entre cinco paletas. O botão alterna entre automático, claro e escuro. Sobre e Suporte ficam na mesma página.
 - feat: |Frontend| Adicionar a interface opcional Miuix de três painéis (`miuix_frontend`) e o guia de implantação.
 - feat: |Administração| Defina a quantidade de letras aleatórias e um prefixo personalizado ao criar uma ou várias caixas de correio.
@@ -40,8 +40,9 @@
 - fix: |Frontend| Remover espaços nas extremidades das credenciais da caixa. Manter a caixa conectada quando a sessão do usuário expirar e remover caixas excluídas da lista local.
 - fix: |Frontend| Repetir o carregamento dos módulos 1, 3 e 8 segundos após a primeira falha, até três vezes por minuto, preservando o destino. Tentar carregar o CSS principal novamente até três vezes sem recarregar a página. O Cloudflare Pages retorna HTTP 404 para arquivos ausentes em `/assets/`.
 - fix: |Administração| Redirecionar `/admin` para `/admin-portal` para evitar conflitos com a API. Manter os controles laterais visíveis ao rolar ou mudar de página e adaptar filtros e seletores à largura.
-- fix: |Administração| Sincronizar permissões de envio e total com a busca enviada, mostrar revogações em cinza e abrir ações ao primeiro toque. Evitar consultas duplicadas de códigos de resgate.
+- fix: |Administração| Sincronizar permissões de envio e total com a busca enviada, mostrar revogações em cinza e abrir ações ao primeiro toque. Evitar consultas duplicadas de códigos de resgate. Exibir o rótulo do total nas listas de administração no idioma da interface. Evitar que filtros e botões dos códigos de resgate se sobreponham ou ultrapassem os limites da barra em telas estreitas.
 - fix: |Administração| Permitir rolar a página sobre os gráficos de estatísticas, mantendo o zoom com Ctrl + roda do mouse. O botão Aplicar do seletor de datas continua acessível em telas de pouca altura.
+- fix: |Administração| Manter o contador de configurações do Worker visível em telas estreitas e exibir os cartões de limpeza básica em uma única coluna.
 - fix: |E-mail| Ignorar entradas vazias e espaços em torno das vírgulas em `BLACK_LIST` para que uma vírgula final não bloqueie todos os e-mails. Uma falha não impede o encaminhamento aos demais endereços de `FORWARD_ADDRESS_LIST`.
 - fix: |E-mail| Consultar os créditos de envio separadamente para permitir o acesso à caixa de entrada antes da migração do status de aprovação. Se os créditos de envio não carregarem, ainda é possível excluir modelos locais e tentar novamente em ambas as interfaces.
 - fix: |Caixa postal| Caixas postais na lista de permissões podem usar um modelo personalizado no lugar do modelo padrão do site. Basta ativar `ENABLE_CUSTOM_MAIL_PROCESSING` para usar o proxy com modelos personalizados, sem alterar o roteamento do Worker.
